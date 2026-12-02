@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ricetta medica</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+    :root {
+        --accent: rgb(var(--t-accent-rgb));
+        --glass: rgba(var(--t-ov-rgb),0.06);
+        --glass-border: rgba(var(--t-ov-rgb),0.16);
+        --text: rgb(var(--t-text-rgb));
+        --muted: rgb(var(--t-muted-rgb));
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        min-height: 100vh;
+        background: rgb(var(--t-bg-rgb));
+        color: var(--text);
+        padding: 32px 16px 48px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .page-block {
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 26px 24px 32px;
+        box-shadow: 0 1px 6px rgba(var(--t-ink-rgb),0.25);
+    }
+    h1 {
+        margin-bottom: 12px;
+        color: rgb(var(--t-red-rgb));
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(26px, 4.5vw, 38px);
+        line-height: 1.15;
+        text-align: center;
+    }
+    .intro {
+        max-width: 72ch;
+        margin: 0 auto 26px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.55;
+        text-align: center;
+    }
+    h2 {
+        margin: 28px 0 10px;
+        color: rgb(var(--t-textlt-rgb));
+        font-size: clamp(20px, 3vw, 26px);
+        line-height: 1.2;
+    }
+    h2:first-of-type { margin-top: 0; }
+    figure { margin: 0; }
+    .pdf-frame-wrap {
+        overflow: hidden;
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        background: rgb(var(--t-bg2-rgb));
+    }
+    iframe.pdf-frame {
+        display: block;
+        width: 100%;
+        height: 78vh;
+        min-height: 600px;
+        border: 0;
+        background: rgb(var(--t-bg2-rgb));
+    }
+    figcaption {
+        padding: 14px 4px 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+        text-align: center;
+    }
+    .pdf-source {
+        color: var(--accent);
+        font-weight: 700;
+        text-underline-offset: 3px;
+    }
+    .pdf-source:hover { text-decoration: underline; }
+    .site-foot {
+        margin: 26px 0 0;
+        padding: 14px 0 0;
+        border-top: 1px solid var(--glass-border);
+        color: var(--muted);
+        font-size: 13.5px;
+        line-height: 1.5;
+    }
+    .site-foot p { margin: 0 0 6px; }
+    .site-foot a { color: var(--accent); }
+    @media (max-width: 720px) {
+        body { padding: 20px 10px 32px; }
+        .page-block { padding: 22px 12px 24px; border-radius: 14px; }
+        iframe.pdf-frame { height: 68vh; min-height: 460px; }
+    }
+</style>
+<script>(function(){try{var t=localStorage.getItem("dpc-tema");if(t){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<script src="consent.js"></script>
+</head>
+<body>
+<main class="container">
+    <section class="page-block" aria-labelledby="titolo">
+        <h1 id="titolo">Ricetta medica</h1>
+        <p class="intro">
+            Le regole del Documento di Controllo dell’appropriatezza prescrittiva per la
+            prescrizione dei medicinali e per la ricetta veterinaria elettronica.
+        </p>
+
+        <section aria-labelledby="ricetta-umana">
+            <h2 id="ricetta-umana">La Ricetta Medica</h2>
+            <figure>
+                <div class="pdf-frame-wrap">
+                    <iframe
+                        class="pdf-frame"
+                        src="docs/dpc-controllo-appropriatezza.pdf#page=68"
+                        title="Pagina 68 del DPC: La Ricetta Medica"
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <figcaption>
+                    Fonte:
+                    <a class="pdf-source" href="docs/dpc-controllo-appropriatezza.pdf#page=68" target="_blank" rel="noopener">
+                        Apri la pagina 68 del DPC
+                    </a>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section aria-labelledby="ricetta-veterinaria">
+            <h2 id="ricetta-veterinaria">La Ricetta Veterinaria</h2>
+            <figure>
+                <div class="pdf-frame-wrap">
+                    <iframe
+                        class="pdf-frame"
+                        src="docs/dpc-controllo-appropriatezza.pdf#page=70"
+                        title="Pagina 70 del DPC: La Ricetta Veterinaria"
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <figcaption>
+                    Fonte:
+                    <a class="pdf-source" href="docs/dpc-controllo-appropriatezza.pdf#page=70" target="_blank" rel="noopener">
+                        Apri la pagina 70 del DPC
+                    </a>
+                </figcaption>
+            </figure>
+        </section>
+    </section>
+</main>
+
+<footer class="site-foot">
+    <p><strong>Documento di base:</strong> Documento di Controllo dell’appropriatezza prescrittiva
+        (DPC) di <strong>Federfarma Messina</strong> (edizione 2023, D.A. n. 278/2024 &ndash; G.U.R.S.
+        n. 15 del 29/03/2024). <strong>Database e regole operative</strong> successivamente aggiornati e
+        integrati con le disposizioni piu’ recenti (determine AIFA 2025-2026, protocolli regionali,
+        circolari di categoria, versioni aggiornate del DPC): ogni variazione e’ marcata e ogni marcatura
+        e’ un link diretto al provvedimento.</p>
+    <p><a href="disclaimer.html">Disclaimer legale e avvertenze</a> strumento informativo,
+        uso gratuito verificare sempre con la propria professionalita’ e sui canali ufficiali
+        <a href="index.html">Ingresso</a></p>
+</footer>
+
+<script src="theme.js" defer></script>
+</body>
+</html>
