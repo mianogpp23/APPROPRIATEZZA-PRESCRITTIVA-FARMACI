@@ -361,3 +361,15 @@ Eseguiti in `--dry-run` nel clone; nessun file scritto.
 - PDF generato: 1 pagina. Anteprime salvate in `output/anteprima_locandina_a4_prima.png` e `output/anteprima_locandina_a4_finale.png`.
 - Verifiche: Playwright senza pageerror; font intestazione confermati uguali all'originale; `pytest` 4/4; `verifica_link.py` 37 link / 0 problemi; `git diff --check` RC=0; `impeccable detect --json locandina_turni.html` => `[]`.
 - Commit e push autorizzati dall'utente dopo verifica.
+
+### Schede «Insuline non DPC» e «Ricetta medica» (2026-12-02)
+- Richiesta: nuove schede che riportino il contenuto del DPC dedicato alle insuline rapide (p. 64) e alle ricette (p. 68), poi esteso dall'utente alla p. 70 (ricetta veterinaria).
+- **Correzione utente**: il primo tentativo incorporava il PDF con `iframe` + `#page=N`. L'utente ha chiesto di **estrarre tabelle e testo e riportarli nelle pagine**, senza aprire il PDF. `iframe` e link al PDF rimossi (commit `a2e3446`).
+- Estrattibilità verificata: pp. 68 e 70 sono testo estraibile (`pdftotext -layout`); la tabella delle insuline rapide a p. 64 è un'**immagine raster** (`pdfimages -list`: 1555x654 rgb), quindi trascritta dal rendering a 300 dpi.
+- Valori trascritti e riverificati a 300 dpi: lispro 0,995/1,273/0,621/0,795; aspart 0,995/1,325 (non 1,326 come nella prima lettura a 150 dpi).
+- Nuove pagine: `insuline_non_dpc.html` (due tabelle ATC A10AB04 e A10AB05 con colonne del DPC, evidenza «a maggior costo», regole naive/continuità terapeutica, divieto di sostituzione originator/biosimilare) e `ricetta_medica.html` (p. 68: compilazione, spedibilità DPR 371/98, ripetibile, non ripetibile con tabella NORLEVO, isotretinoina/acitretina, limitativa con elenco e avviso CAVERJECT; p. 70: REV, credenziali, stampa, spedizione, sostituzione, conservazione, emergenze).
+- Navigazione: due voci in `index_list.html` dopo «Insuline in DPC» e due sfere in `home.html`. `README.md` aggiornato.
+- TDD: `scripts/validazione/test_schede_pdf.py` (Playwright, server `serve.sh` su porta libera, `dpc-consenso=1`). RED 14/47 → GREEN 47/47. Il test verifica esplicitamente l'**assenza** di `iframe` PDF, la presenza dei dati chiave delle tre pagine, l'apertura da menu e da sfere e l'assenza di errori console.
+- Verifiche: `test_schede_pdf.py` 47/47; `pytest -q scripts/validazione/test_verifica_link.py` 4/4; `verifica_link.py` 37 link / 0 problemi; `git diff --check` RC=0; screenshot desktop 1440x900 e mobile 390x844 senza overflow orizzontale.
+- Pubblicazione: push su `origin/main` (`bc66877` → `a2e3446`), sito online verificato (2 tabelle, 0 iframe, valori 1,273/1,325 presenti, nessun errore JS).
+- `test_index.py` resta obsoleto (difetto preesistente, non toccato): la raccolta `pytest -q` completa continua a fallire per artefatti `data/*.json` mancanti.
