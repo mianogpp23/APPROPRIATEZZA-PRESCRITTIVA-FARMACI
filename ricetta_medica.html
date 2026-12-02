@@ -38,48 +38,97 @@
         text-align: center;
     }
     .intro {
-        max-width: 72ch;
-        margin: 0 auto 26px;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.55;
+        max-width: 76ch;
+        margin: 0 auto 8px;
+        color: var(--text);
+        font-size: 15.5px;
+        line-height: 1.6;
         text-align: center;
     }
-    h2 {
-        margin: 28px 0 10px;
-        color: rgb(var(--t-textlt-rgb));
-        font-size: clamp(20px, 3vw, 26px);
-        line-height: 1.2;
-    }
-    h2:first-of-type { margin-top: 0; }
-    figure { margin: 0; }
-    .pdf-frame-wrap {
-        overflow: hidden;
-        border: 1px solid var(--glass-border);
-        border-radius: 12px;
-        background: rgb(var(--t-bg2-rgb));
-    }
-    iframe.pdf-frame {
-        display: block;
-        width: 100%;
-        height: 78vh;
-        min-height: 600px;
-        border: 0;
-        background: rgb(var(--t-bg2-rgb));
-    }
-    figcaption {
-        padding: 14px 4px 0;
+    .source-line {
+        margin: 0 auto 6px;
         color: var(--muted);
         font-size: 13px;
         line-height: 1.5;
         text-align: center;
     }
-    .pdf-source {
-        color: var(--accent);
-        font-weight: 700;
-        text-underline-offset: 3px;
+    h2 {
+        margin: 34px 0 12px;
+        padding-top: 20px;
+        border-top: 1px solid var(--glass-border);
+        color: rgb(var(--t-textlt-rgb));
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(19px, 2.8vw, 25px);
+        line-height: 1.25;
     }
-    .pdf-source:hover { text-decoration: underline; }
+    h2:first-of-type { margin-top: 8px; padding-top: 0; border-top: 0; }
+    h3 {
+        margin: 24px 0 8px;
+        color: var(--text);
+        font-size: 17px;
+        line-height: 1.3;
+    }
+    p { max-width: 88ch; margin: 0 0 12px; font-size: 15px; line-height: 1.62; }
+    ul, ol { max-width: 88ch; margin: 0 0 14px 22px; font-size: 15px; line-height: 1.6; }
+    li { margin-bottom: 7px; }
+    .med-list { list-style: none; margin-left: 0; }
+    .med-list li { padding-left: 0; }
+    .med-list strong {
+        display: inline-block;
+        min-width: 108px;
+        color: rgb(var(--t-textlt-rgb));
+    }
+    .table-wrap {
+        margin: 12px 0 18px;
+        overflow-x: auto;
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        background: rgba(var(--t-ov-rgb),0.03);
+    }
+    table.data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        min-width: 520px;
+    }
+    table.data-table caption {
+        padding: 11px 14px;
+        color: var(--text);
+        font-size: 13.5px;
+        font-weight: 700;
+        text-align: left;
+        background: rgba(var(--t-accent-rgb),0.12);
+    }
+    table.data-table th {
+        padding: 9px 12px;
+        color: var(--text);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-align: left;
+        text-transform: uppercase;
+        background: rgba(var(--t-accent-rgb),0.18);
+        border-bottom: 1px solid var(--glass-border);
+    }
+    table.data-table td {
+        padding: 9px 12px;
+        color: var(--text);
+        border-bottom: 1px solid rgba(var(--t-ov-rgb),0.08);
+        vertical-align: top;
+    }
+    table.data-table tbody tr:last-child td { border-bottom: 0; }
+    .callout {
+        margin: 14px 0 0;
+        padding: 13px 16px;
+        border: 1px solid var(--glass-border);
+        border-left: 3px solid rgb(var(--t-red-rgb));
+        border-radius: 10px;
+        background: rgba(var(--t-ov-rgb),0.05);
+        font-size: 14.5px;
+        line-height: 1.6;
+        max-width: 88ch;
+    }
+    .callout strong { color: rgb(var(--t-red-rgb)); }
     .site-foot {
         margin: 26px 0 0;
         padding: 14px 0 0;
@@ -88,12 +137,13 @@
         font-size: 13.5px;
         line-height: 1.5;
     }
-    .site-foot p { margin: 0 0 6px; }
+    .site-foot p { margin: 0 0 6px; max-width: none; font-size: 13.5px; }
     .site-foot a { color: var(--accent); }
     @media (max-width: 720px) {
         body { padding: 20px 10px 32px; }
-        .page-block { padding: 22px 12px 24px; border-radius: 14px; }
-        iframe.pdf-frame { height: 68vh; min-height: 460px; }
+        .page-block { padding: 20px 12px 24px; border-radius: 14px; }
+        table.data-table { font-size: 13px; }
+        .med-list strong { min-width: 0; display: block; }
     }
 </style>
 <script>(function(){try{var t=localStorage.getItem("dpc-tema");if(t){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
@@ -104,62 +154,377 @@
     <section class="page-block" aria-labelledby="titolo">
         <h1 id="titolo">Ricetta medica</h1>
         <p class="intro">
-            Le regole del Documento di Controllo dell’appropriatezza prescrittiva per la
-            prescrizione dei medicinali e per la ricetta veterinaria elettronica.
+            Come si compila, quando è spedibile e quali sono le regole di validità della ricetta:
+            ricetta ripetibile, non ripetibile, limitativa e ricetta veterinaria elettronica.
+        </p>
+        <p class="source-line">
+            Fonte: Documento di Controllo dell’appropriatezza prescrittiva,
+            pagine 68 (ricetta medica) e 70 (ricetta veterinaria).
         </p>
 
-        <section aria-labelledby="ricetta-umana">
-            <h2 id="ricetta-umana">La Ricetta Medica</h2>
-            <figure>
-                <div class="pdf-frame-wrap">
-                    <iframe
-                        class="pdf-frame"
-                        src="docs/dpc-controllo-appropriatezza.pdf#page=68"
-                        title="Pagina 68 del DPC: La Ricetta Medica"
-                        loading="lazy">
-                    </iframe>
-                </div>
-                <figcaption>
-                    Fonte:
-                    <a class="pdf-source" href="docs/dpc-controllo-appropriatezza.pdf#page=68" target="_blank" rel="noopener">
-                        Apri la pagina 68 del DPC
-                    </a>
-                </figcaption>
-            </figure>
-        </section>
+        <!-- ============ PAGINA 68 ============ -->
+        <h2 id="ricetta-medica">La Ricetta Medica</h2>
+        <p>
+            Per ricetta medica si intende l’autorizzazione, data in forma scritta al farmacista, perché questi
+            possa consegnare uno o più medicinali al paziente che ne necessita. La ricetta deve
+            obbligatoriamente contenere <strong>data e firma del medico</strong>.
+        </p>
+        <p>
+            La ricetta va compilata nelle sue parti esclusivamente con <strong>inchiostro di colore nero</strong>.
+            Le caselle a lettura ottica devono essere riempite in modo chiaro, con un carattere per ogni casella,
+            senza legare i caratteri ed invadere altre caselle, evitando correzioni, segni e trattini.
+        </p>
+        <p>
+            Eventuali correzioni sono ammesse solo quando siano di facile interpretazione (anche rispetto alla
+            lettura automatica), non contraddicano informazioni presenti in altre zone della ricetta e siano
+            controfirmate dal medico.
+        </p>
+        <p>
+            Le caselle non utilizzate non devono essere barrate od annullate, ad eccezione di quelle relative
+            alle note AIFA (ex CUF), che devono essere necessariamente barrate nel caso in cui non vengano
+            utilizzate.
+        </p>
+        <p>
+            La biffatura delle caselle si esegue apponendo un segno evidente, ad esempio una X (o un quadrato o
+            un pallino o un cerchietto nero), all’interno del cerchio contenuto nella casella, senza fuoriuscire
+            dalla casella stessa.
+        </p>
+        <p>
+            È raccomandato per il medico l’uso di sistemi informatizzati per la redazione della prescrizione,
+            benché si debba porre molta attenzione all’allineamento ed alla centratura della ricetta nella
+            stampante.
+        </p>
+        <p>
+            A norma della Convenzione tra le farmacie e il SSN attualmente vigente (<strong>DPR 371/98</strong>),
+            in farmacia la ricetta è <strong>spedibile</strong> quando siano presenti:
+        </p>
+        <ul>
+            <li>cognome e nome dell’assistito (o iniziali nei casi previsti dalla legge);</li>
+            <li>codice fiscale (tranne nei casi relativi ad assistiti esteri);</li>
+            <li>prescrizione;</li>
+            <li>data di prescrizione e firma e timbro del medico.</li>
+        </ul>
+        <p>
+            Quando sulla ricetta siano presenti almeno tutti questi elementi elencati, la ricetta è quindi
+            comunque spedibile, anche se alcune aree non sono compilate dal medico in modo corretto, o non sono
+            compilate affatto, o sono compilate con pessima grafia, o sono redatte in modo disallineato e
+            sfalsato rispetto alla posizione delle caselle.
+        </p>
 
-        <section aria-labelledby="ricetta-veterinaria">
-            <h2 id="ricetta-veterinaria">La Ricetta Veterinaria</h2>
-            <figure>
-                <div class="pdf-frame-wrap">
-                    <iframe
-                        class="pdf-frame"
-                        src="docs/dpc-controllo-appropriatezza.pdf#page=70"
-                        title="Pagina 70 del DPC: La Ricetta Veterinaria"
-                        loading="lazy">
-                    </iframe>
-                </div>
-                <figcaption>
-                    Fonte:
-                    <a class="pdf-source" href="docs/dpc-controllo-appropriatezza.pdf#page=70" target="_blank" rel="noopener">
-                        Apri la pagina 70 del DPC
-                    </a>
-                </figcaption>
-            </figure>
-        </section>
+        <h3 id="ripetibile">La ricetta medica ripetibile</h3>
+        <p>
+            I medicinali che possono essere prescritti con ricetta medica ripetibile sono quelli che, anche in
+            condizioni di utilizzo normale, possono causare pericolo se usati senza controllo medico.
+        </p>
+        <ul>
+            <li>La validità temporale è di norma di <strong>sei mesi</strong>.</li>
+            <li>
+                Se viene prescritta una sola confezione di farmaco, il paziente può riutilizzare tale
+                prescrizione per <strong>dieci volte</strong>.
+            </li>
+            <li>
+                Per alcuni medicinali (tranquillanti, sonniferi ecc.) la validità è ridotta ad
+                <strong>un solo mese</strong> e può essere riutilizzata solo <strong>tre volte</strong>.
+            </li>
+            <li>
+                Se il medico prescrive più di una confezione, la ricetta può essere usata per acquistare il
+                numero di confezioni prescritte nell’arco della validità temporale e diventa
+                <strong>NON ripetibile</strong>.
+            </li>
+        </ul>
+
+        <h3 id="non-ripetibile">La Ricetta medica non ripetibile</h3>
+        <p>
+            I medicinali che possono essere prescritti con ricetta medica non ripetibile sono quelli che possono
+            determinare, con l’uso continuato, stati tossici o possono comportare rischi particolarmente elevati
+            per la salute. La validità temporale è limitata a <strong>trenta giorni</strong> e la ricetta deve
+            essere <strong>ritirata dal farmacista</strong> con obbligo di conservarla per <strong>6 mesi</strong>.
+        </p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption>N.B. — regime di dispensazione</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Farmaco</th>
+                        <th scope="col">Confezioni</th>
+                        <th scope="col">Fino 17 anni</th>
+                        <th scope="col">Da 18 anni in su</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>NORLEVO</strong></td>
+                        <td>*1CPR 1,5MG &middot; *2CPR 0,75MG</td>
+                        <td>RNR</td>
+                        <td>SOP</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3 id="isotretinoina">La ricetta medica ISOTRETINOINA e ACITRETINA</h3>
+        <p>
+            <strong>ISOTRETINOINA</strong>: nella prescrizione medica deve essere obbligatoriamente indicata la
+            terapia non superiore a <strong>30 giorni</strong> e, se la prescrizione riguarda una donna, anche la
+            data di effettuazione del <strong>test di gravidanza</strong>. La ricetta è spedibile solo entro
+            <strong>7 giorni</strong> dalla data di emissione; se il paziente è una donna, i 7 giorni si contano
+            dalla data di effettuazione del test. I farmacisti dovranno richiedere al paziente di consegnare alla
+            farmacia le dosi di farmaco eventualmente non utilizzate per procedere allo smaltimento. Nell’evasione
+            di tale prescrizione il farmacista ha l’obbligo di verificare tutte le informazioni richieste e, visto
+            l’alto rischio teratogeno, vanno considerati anche gli obblighi morali dovuti ai danni che può
+            riportare il feto a seguito di una spedizione poco accorta.
+        </p>
+        <p>
+            <strong>ACITRETINA</strong>: è previsto il <strong>Piano Terapeutico</strong>, con validità massima di
+            tre mesi, da redigere in un numero di copie, timbrate e firmate in originale, utili per coprire tutto
+            il periodo di cura pari a 8-12 settimane. È prevista la possibilità di protrarre il periodo di
+            trattamento oltre i 3 mesi, ma il rinnovo del PT è possibile solo nel caso dei pazienti con grave
+            ittiosi congenita e malattia di Darier grave.
+        </p>
+        <p>
+            Per quanto concerne la ricetta, SSN o DEM, deve comprendere quantitativi pari a 30 giorni di
+            trattamento e il numero di copie di PT rilasciate dallo specialista pubblico deve essere commisurato
+            al numero di ricette necessarie al completamento della terapia. Per le pazienti di sesso femminile la
+            ricetta SSN ha validità 7 giorni dalla data di esito negativo del test di gravidanza; per i pazienti
+            di sesso maschile la ricetta SSN ha validità di 30 giorni.
+        </p>
+
+        <h3 id="limitativa">La ricetta medica limitativa</h3>
+        <p>
+            I medicinali che devono essere prescritti con ricetta medica limitativa sono quelli la cui
+            prescrizione o utilizzazione è limitata ad alcuni medici o ad alcuni ambienti. Appartengono a questa
+            categoria i medicinali utilizzabili esclusivamente in ospedale; vendibili solo su prescrizione di
+            specialisti o di centri ospedalieri e utilizzati dallo specialista in ambulatorio.
+        </p>
+        <p>
+            I farmaci classificati come soggetti a Ricetta Limitativa, in regime di convenzione o eventualmente a
+            pagamento, possono essere erogati solo in presenza di una prescrizione specialistica o ospedaliera
+            (c.d. «di pugno»).
+        </p>
+        <p>
+            La ricetta SSN deve essere redatta dallo specialista su modello DEMaterializzata con timbro o «rosso»
+            con timbro e firma, per consentire al farmacista la verifica della specializzazione o del centro
+            prescrittore.
+        </p>
+        <p>
+            Le specialità classificate con limitazioni prescrittive, la cui prescrizione è vietata a tutti gli
+            altri medici, sono:
+        </p>
+        <ul class="med-list">
+            <li><strong>Kayexalate</strong> su prescrizione di centri ospedalieri o di specialisti in medicina
+                interna, nefrologia, cardiologia</li>
+            <li><strong>Inovelon</strong> su prescrizione di centri ospedalieri o di specialisti in pediatria,
+                neurologia</li>
+            <li><strong>Proglicem</strong> esclusivo uso enti ospedalieri/case di cura e, a dimissione avvenuta,
+                su indicazione ospedaliera</li>
+            <li><strong>Proviron</strong> centri ospedalieri o specialisti in endocrinologia e urologia
+                («classe C»)</li>
+            <li><strong>Retrovir</strong> su prescrizione di struttura pubblica abilitata (D.M. 17/5/96
+                G.U. 119/96)</li>
+            <li><strong>Taloxa</strong> centri ospedalieri o specialisti in pediatria, neurologia,
+                neuropsichiatria</li>
+            <li><strong>Teglutik</strong> centri ospedalieri o specialisti internista, neurologo (DPC)</li>
+            <li><strong>Xenazina</strong> centri ospedalieri o specialisti in psichiatria, neurologia,
+                neuropsichiatria, geriatria</li>
+        </ul>
+        <div class="callout">
+            <strong>Attenzione.</strong> In Sicilia la specialità CAVERJECT <strong>non è prescrivibile a carico
+            del SSR</strong>.
+        </div>
+
+        <!-- ============ PAGINA 70 ============ -->
+        <h2 id="ricetta-veterinaria">La Ricetta Veterinaria</h2>
+        <p>
+            Il 16 aprile 2019 è stato pubblicato in Gazzetta Ufficiale il Decreto del Ministero della Salute
+            dell’8 febbraio 2019 contenente «Modalità applicative delle disposizioni in materia di tracciabilità
+            dei medicinali veterinari e dei mangimi medicati».
+        </p>
+        <p>
+            Le farmacie sono obbligate, dal giorno 16 aprile 2019, a dispensare esclusivamente i farmaci
+            veterinari con obbligo di ricetta medica tramite il modello di <strong>Ricetta Elettronica
+            Veterinaria (REV)</strong>. Tale obbligo <strong>dal 27 settembre 2022</strong> si applica anche alle
+            prescrizioni di farmaci veterinari contenenti sostanze stupefacenti e psicotrope, tutti da
+            prescrivere tramite REV.
+        </p>
+        <p>
+            Ai medicinali veterinari autorizzati con la modalità di dispensazione «da vendersi dietro
+            presentazione di ricetta medica veterinaria in triplice copia non ripetibile» si applica la stessa
+            modalità prevista per i medicinali — inclusi quelli autorizzati per uso umano e le preparazioni
+            magistrali — prescritti dal medico veterinario per la somministrazione ad animali destinati alla
+            produzione di alimenti, secondo le condizioni dell’art. 11 del D.Lgs. 6 aprile 2006, n. 193 e
+            successive modifiche ed integrazioni.
+        </p>
+        <p>
+            Ai medicinali veterinari autorizzati con la modalità di dispensazione «da vendersi dietro
+            presentazione di ricetta medica veterinaria non ripetibile» si applica la stessa modalità prevista per
+            i medicinali — inclusi quelli autorizzati per uso umano e le preparazioni magistrali — prescritti dal
+            medico veterinario per la somministrazione ad animali da compagnia, secondo le condizioni dell’art.
+            10 del D.Lgs. 6 aprile 2006, n. 193 e successive modifiche ed integrazioni.
+        </p>
+        <p>
+            A seguito dell’introduzione del sistema di tracciabilità e del Sistema Informativo Nazionale della
+            Farmacosorveglianza – Ricetta Veterinaria Elettronica (REV), il farmacista inserisce nell’apposito
+            sistema informatico il <strong>numero di lotto</strong> del medicinale; nel caso di preparazioni
+            magistrali inserisce il <strong>numero di preparazione</strong> e la <strong>data limite di
+            utilizzo</strong>.
+        </p>
+
+        <h3 id="credenziali">Credenziali per le farmacie</h3>
+        <p>
+            Le farmacie possono operare accedendo al sito <strong>https://www.vetinfo.it/</strong> oppure
+            utilizzare le credenziali già in possesso per l’accesso al Sistema Tessera Sanitaria per la ricetta
+            DEM e per l’invio dei dati delle spese sanitarie.
+        </p>
+        <p>
+            Il farmacista che ha la necessità di operare su due o più strutture (ad esempio in caso di succursale
+            o dispensario), dopo aver ricevuto con la prima richiesta le credenziali di accesso, può chiedere
+            l’abilitazione ad operare sulle successive strutture richiedendo delle nuove credenziali.
+        </p>
+
+        <h3 id="stampa">Stampa delle ricette</h3>
+        <p>
+            Non esiste alcun obbligo per il veterinario di stampare un promemoria cartaceo da consegnare al
+            proprietario dell’animale. Tuttavia, in caso di turista straniero (non identificabile tramite codice
+            fiscale), il veterinario deve indicare nella REV le generalità del soggetto e provvedere alla stampa
+            della ricetta da fornire al farmacista. In alternativa, occorre fornire al proprietario dell’animale
+            un promemoria cartaceo con <strong>numero e PIN REV</strong>.
+        </p>
+
+        <h3 id="spedizione">Spedizione ricette</h3>
+        <p>
+            Le differenti tipologie di dispensazione (ricetta non ripetibile in triplice copia, ricetta non
+            ripetibile e ricetta ripetibile) sono tutte prescrivibili utilizzando la medesima ricetta elettronica
+            REV: la ripetibilità del medicinale è gestita a livello di singola riga prescrittiva.
+        </p>
+        <p>In caso di ricetta ripetibile valgono le seguenti regole:</p>
+        <ul>
+            <li>
+                se il numero di confezioni è superiore all’unità, tale numero è da considerare come
+                <strong>numero massimo di confezioni vendibili</strong>;
+            </li>
+            <li>
+                se il numero di confezioni è uguale a 1, l’acquisto del medicinale è ripetibile per
+                <strong>5 volte</strong>.
+            </li>
+        </ul>
+
+        <h3 id="sostituzione">Sostituzione del farmaco</h3>
+        <p>
+            Per quanto riguarda la sostituzione vengono previste due diverse fattispecie ex art. 78 D.Lgs. n.
+            193/06:
+        </p>
+        <ul>
+            <li>
+                <strong>sostituzione con un farmaco generico</strong>: il farmacista può sostituire il farmaco
+                prescritto senza il beneplacito del veterinario, purché sia conveniente da un punto di vista
+                economico per l’acquirente;
+            </li>
+            <li>
+                <strong>sostituzione in caso di terapia d’urgenza</strong>: il farmacista può consegnare un
+                farmaco diverso da quello prescritto previo assenso del medico veterinario. La richiesta viene
+                notificata dal sistema al veterinario prescrittore via mail o tramite web services.
+            </li>
+        </ul>
+        <p>
+            Per facilitare i contatti tra veterinario e farmacista è stato inserito un nuovo campo nella REV con
+            il <strong>numero di telefono del veterinario</strong>. La regolarizzazione dell’assenso è assolta
+            mediante modalità informatizzata da parte del veterinario entro <strong>5 giorni lavorativi</strong>:
+            in assenza di tale regolarizzazione il medicinale selezionato per la sostituzione
+            <strong>non potrà essere erogato</strong>.
+        </p>
+
+        <h3 id="conservazione">Obbligo di conservazione</h3>
+        <p>
+            «L’obbligo di conservazione della ricetta veterinaria in forma cartacea, previsto dagli artt. 71,
+            comma 2, e 79, comma 2, del D.Lgs. 6 aprile 2006, n. 193 è assolto dalla conservazione delle ricette
+            in formato elettronico operata attraverso il sistema; in particolare, per i medicinali stupefacenti
+            Tab. II delle sezioni A-B-C riportare sul registro carico/scarico il numero della REV. La validità
+            massima di tali ricette è determinata dalla normativa vigente.»
+        </p>
+        <p>
+            I medici veterinari, qualora ricorrano le condizioni previste dalla normativa vigente, possono
+            prescrivere medicinali ad uso umano soggetti a ricetta limitativa, dietro presentazione di REV, per
+            approvvigionamento e per scorta; tali medicinali possono essere somministrati, nei casi consentiti
+            dall’art. 10 del D.Lgs. 6 aprile 2006, n. 193 e successive modifiche ed integrazioni, esclusivamente
+            dal veterinario all’animale in cura (art. 84 del medesimo decreto).
+        </p>
+        <p>
+            I medicinali veterinari autorizzati esclusivamente per animali da compagnia con la modalità di
+            dispensazione «da vendersi dietro presentazione di ricetta medica veterinaria ripetibile».
+        </p>
+
+        <h3 id="emergenze">Modalità in caso di emergenze</h3>
+        <p>
+            Se per cause di forza maggiore (black-out, blocco sistema, etc.) non fosse possibile utilizzare il
+            sistema informatico, si dovranno utilizzare le seguenti modalità. Entro
+            <strong>24 ore lavorative</strong> dal ripristino della funzionalità del sistema, le informazioni
+            relative alla dispensazione devono essere inserite a seconda delle fattispecie.
+        </p>
+        <ul>
+            <li>
+                <strong>Il veterinario ha emesso la ricetta elettronica e il proprietario dell’animale dispone
+                del promemoria cartaceo</strong> (in pdf o jpeg): il farmacista annota il numero di ricetta e PIN,
+                la data di dispensazione, le AIC dei farmaci dispensati, il numero delle confezioni dispensate ed
+                i relativi numeri di lotto e scadenza. Al ripristino della funzionalità del sistema il farmacista
+                registra nel sistema informativo ministeriale la dispensazione del medicinale, indicando nel campo
+                «data fornitura» la data nella quale i farmaci sono stati dispensati.
+            </li>
+            <li>
+                <strong>Il veterinario ha emesso la ricetta elettronica e il proprietario non dispone del
+                promemoria cartaceo</strong>: il proprietario contatta il veterinario per l’invio della versione
+                cartacea della REV; il farmacista esegue le operazioni descritte al punto precedente.
+            </li>
+        </ul>
+        <p>
+            <strong>Il veterinario non ha emesso la ricetta elettronica</strong> e consegna la ricetta cartacea —
+            firmata, timbrata e con recapito telefonico — al proprietario dell’animale.
+        </p>
+        <p>
+            Se al momento della dispensazione <strong>il sistema è funzionante</strong>, il farmacista registra
+            attraverso un’apposita maschera web la dispensazione di medicinali prescritti con ricetta cartacea,
+            riportando le seguenti informazioni:
+        </p>
+        <ol>
+            <li>veterinario (identificato tramite provincia e numero iscrizione albo, o tramite codice fiscale);</li>
+            <li>identificativo fiscale del proprietario degli animali (intestatario ricetta);</li>
+            <li>codice azienda zootecnica (solo nel caso di ricetta per animali DPA);</li>
+            <li>data di emissione della ricetta;</li>
+            <li>se il farmaco dispensato è un galenico: descrizione del galenico, quantità dispensata, numero di
+                lotto e data di scadenza;</li>
+            <li>se il farmaco dispensato è un farmaco con AIC: AIC dei farmaci dispensati e relativi numeri di
+                confezioni dispensate, numeri di lotto e scadenze.</li>
+        </ol>
+        <p>
+            Se al momento della dispensazione <strong>il sistema non è funzionante</strong>, il farmacista annota:
+        </p>
+        <ol>
+            <li>se il farmaco dispensato è un galenico: descrizione del galenico, quantità dispensata, numero di
+                lotto e data di scadenza;</li>
+            <li>se il farmaco dispensato è un farmaco con AIC: AIC dei farmaci dispensati e relativi numeri di
+                confezioni dispensate, numeri di lotto e scadenza.</li>
+        </ol>
+        <p>
+            Dal sito <strong>www.ricettaveterinariaelettronica.it</strong> è possibile scaricare un fac-simile con
+            il dettaglio delle informazioni da annotare manualmente. Al ripristino delle funzionalità del sistema
+            il farmacista registra nel sistema informativo, attraverso l’apposita maschera web, la dispensazione
+            del medicinale prescritto tramite ricetta cartacea, inserendo le informazioni precedentemente
+            descritte.
+        </p>
     </section>
 </main>
 
-<footer class="site-foot">
-    <p><strong>Documento di base:</strong> Documento di Controllo dell’appropriatezza prescrittiva
-        (DPC) di <strong>Federfarma Messina</strong> (edizione 2023, D.A. n. 278/2024 &ndash; G.U.R.S.
-        n. 15 del 29/03/2024). <strong>Database e regole operative</strong> successivamente aggiornati e
-        integrati con le disposizioni piu’ recenti (determine AIFA 2025-2026, protocolli regionali,
-        circolari di categoria, versioni aggiornate del DPC): ogni variazione e’ marcata e ogni marcatura
-        e’ un link diretto al provvedimento.</p>
-    <p><a href="disclaimer.html">Disclaimer legale e avvertenze</a> strumento informativo,
-        uso gratuito verificare sempre con la propria professionalita’ e sui canali ufficiali
-        <a href="index.html">Ingresso</a></p>
+<footer class="container">
+    <div class="site-foot">
+        <p><strong>Documento di base:</strong> Documento di Controllo dell'appropriatezza prescrittiva
+            (DPC) di <strong>Federfarma Messina</strong> (edizione 2023, D.A. n. 278/2024 &ndash; G.U.R.S.
+            n. 15 del 29/03/2024). <strong>Database e regole operative</strong> successivamente aggiornati e
+            integrati con le disposizioni piu' recenti (determine AIFA 2025-2026, protocolli regionali,
+            circolari di categoria, versioni aggiornate del DPC): ogni variazione e' marcata e ogni marcatura
+            e' un link diretto al provvedimento.</p>
+        <p><a href="disclaimer.html">Disclaimer legale e avvertenze</a> strumento informativo,
+            uso gratuito verificare sempre con la propria professionalita' e sui canali ufficiali
+            <a href="index.html">Ingresso</a></p>
+    </div>
 </footer>
 
 <script src="theme.js" defer></script>

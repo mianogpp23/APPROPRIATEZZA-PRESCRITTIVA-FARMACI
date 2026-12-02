@@ -29,8 +29,8 @@ Senza consenso le pagine interne reindirizzano automaticamente alla splash (`con
 | `dpc_convenzionata.html` | diabete tipo 2 a Nota AIFA 100 passati in convenzionata |
 | `eparinoidi.html` | eparinoidi in DPC (aggregato 02+04) |
 | `insuline.html` | insuline in DPC (aggregato 02+04) |
-| `insuline_non_dpc.html` | insuline rapide non DPC (pag. 64 del DPC) |
-| `ricetta_medica.html` | ricetta medica e ricetta veterinaria (pp. 68 e 70 del DPC) |
+| `insuline_non_dpc.html` | insuline rapide a maggior costo/DDD: tabelle e regole di dispensazione (DPC p. 64) |
+| `ricetta_medica.html` | ricetta medica, ripetibile, non ripetibile, limitativa e ricetta veterinaria REV (DPC pp. 68-70) |
 | `stupefacenti.html` | normativa stupefacenti (DPR 309/90, slide 49-82) |
 | `disclaimer.html` | disclaimer legale e avvertenze complete |
 

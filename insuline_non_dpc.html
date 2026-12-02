@@ -30,7 +30,7 @@
         box-shadow: 0 1px 6px rgba(var(--t-ink-rgb),0.25);
     }
     h1 {
-        margin-bottom: 12px;
+        margin-bottom: 14px;
         color: rgb(var(--t-red-rgb));
         font-family: Georgia, "Times New Roman", serif;
         font-size: clamp(26px, 4.5vw, 38px);
@@ -38,49 +38,102 @@
         text-align: center;
     }
     .intro {
-        max-width: 72ch;
-        margin: 0 auto 22px;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.55;
+        max-width: 76ch;
+        margin: 0 auto 8px;
+        color: var(--text);
+        font-size: 15.5px;
+        line-height: 1.6;
         text-align: center;
     }
-    .intro-note {
-        max-width: 72ch;
-        margin: -12px auto 22px;
+    .source-line {
+        margin: 0 auto 24px;
         color: var(--muted);
         font-size: 13px;
         line-height: 1.5;
         text-align: center;
     }
-    figure { margin: 0; }
-    .pdf-frame-wrap {
-        overflow: hidden;
+    h2 {
+        margin: 34px 0 10px;
+        color: rgb(var(--t-textlt-rgb));
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(19px, 2.8vw, 25px);
+        line-height: 1.25;
+    }
+    h2:first-of-type { margin-top: 4px; }
+    p { max-width: 88ch; margin: 0 0 12px; font-size: 15px; line-height: 1.62; }
+    ul { max-width: 88ch; margin: 0 0 14px 20px; font-size: 15px; line-height: 1.62; }
+    li { margin-bottom: 8px; }
+
+    .table-wrap {
+        margin: 14px 0 20px;
+        overflow-x: auto;
         border: 1px solid var(--glass-border);
         border-radius: 12px;
-        background: rgb(var(--t-bg2-rgb));
+        background: rgba(var(--t-ov-rgb),0.03);
     }
-    iframe.pdf-frame {
-        display: block;
+    table.data-table {
         width: 100%;
-        height: 82vh;
-        min-height: 620px;
-        border: 0;
-        background: rgb(var(--t-bg2-rgb));
+        border-collapse: collapse;
+        font-size: 14px;
+        min-width: 680px;
     }
-    figcaption {
-        padding: 14px 4px 0;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.5;
-        text-align: center;
-    }
-    .pdf-source {
-        color: var(--accent);
+    table.data-table caption {
+        padding: 12px 14px;
+        color: var(--text);
+        font-size: 14px;
         font-weight: 700;
-        text-underline-offset: 3px;
+        text-align: left;
+        background: rgba(var(--t-accent-rgb),0.12);
     }
-    .pdf-source:hover { text-decoration: underline; }
+    table.data-table th {
+        padding: 10px 12px;
+        color: var(--text);
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-align: left;
+        text-transform: uppercase;
+        background: rgba(var(--t-accent-rgb),0.18);
+        border-bottom: 1px solid var(--glass-border);
+    }
+    table.data-table td {
+        padding: 9px 12px;
+        color: var(--text);
+        border-bottom: 1px solid rgba(var(--t-ov-rgb),0.08);
+        vertical-align: top;
+    }
+    table.data-table tbody tr:last-child td { border-bottom: 0; }
+    table.data-table td.num { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+    table.data-table td.aic { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.data-table td.molecola { white-space: nowrap; font-weight: 700; }
+    table.data-table tbody tr.maggior-costo td { background: rgba(var(--t-red-rgb),0.10); }
+    table.data-table tbody tr.maggior-costo td.costo-ddd { font-weight: 800; }
+    .legend {
+        margin: 0 0 6px;
+        color: var(--muted);
+        font-size: 12.5px;
+        line-height: 1.5;
+    }
+    .legend .swatch {
+        display: inline-block;
+        width: 13px; height: 13px;
+        margin-right: 6px;
+        border: 1px solid rgba(var(--t-red-rgb),0.5);
+        border-radius: 3px;
+        background: rgba(var(--t-red-rgb),0.28);
+        vertical-align: -2px;
+    }
+    .callout {
+        margin: 16px 0 0;
+        padding: 14px 16px;
+        border: 1px solid var(--glass-border);
+        border-left: 3px solid rgb(var(--t-red-rgb));
+        border-radius: 10px;
+        background: rgba(var(--t-ov-rgb),0.05);
+        font-size: 14.5px;
+        line-height: 1.6;
+    }
+    .callout strong { color: rgb(var(--t-red-rgb)); }
     .site-foot {
         margin: 26px 0 0;
         padding: 14px 0 0;
@@ -93,8 +146,9 @@
     .site-foot a { color: var(--accent); }
     @media (max-width: 720px) {
         body { padding: 20px 10px 32px; }
-        .page-block { padding: 22px 12px 24px; border-radius: 14px; }
-        iframe.pdf-frame { height: 70vh; min-height: 480px; }
+        .page-block { padding: 20px 12px 24px; border-radius: 14px; }
+        table.data-table { font-size: 13px; }
+        h2 { margin-top: 28px; }
     }
 </style>
 <script>(function(){try{var t=localStorage.getItem("dpc-tema");if(t){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
@@ -105,44 +159,190 @@
     <section class="page-block" aria-labelledby="titolo">
         <h1 id="titolo">Insuline non DPC</h1>
         <p class="intro">
-            La sezione «INSULINE RAPIDE a far data dal 20/06/2022» del Documento di Controllo
-            dell’appropriatezza prescrittiva confronta le insuline a maggior costo/DDD con quelle
-            a minor costo e ne definisce le modalità di dispensazione e le regole di continuità
-            terapeutica.
+            Il Farmacista, all’atto della dispensazione delle insuline <strong>a maggior costo/DDD</strong>,
+            come evidenziate dall’ASP, deve verificare la prescrizione secondo le regole riportate qui sotto.
         </p>
-        <p class="intro-note">
-            La pagina 64 del DPC comprende anche il riepilogo dei formalismi e la sezione
-            eparine/eparinoidi, già trattati nelle rispettive schede del portale.
+        <p class="source-line">
+            Fonte: Documento di Controllo dell’appropriatezza prescrittiva, sezione
+            «INSULINE RAPIDE a far data dal 20/06/2022» (pagina 64).
         </p>
-        <figure>
-            <div class="pdf-frame-wrap">
-                <iframe
-                    class="pdf-frame"
-                    src="docs/dpc-controllo-appropriatezza.pdf#page=64"
-                    title="Pagina 64 del DPC: Insuline rapide a far data dal 20 giugno 2022"
-                    loading="lazy">
-                </iframe>
-            </div>
-            <figcaption>
-                Fonte:
-                <a class="pdf-source" href="docs/dpc-controllo-appropriatezza.pdf#page=64" target="_blank" rel="noopener">
-                    Apri la pagina 64 del DPC
-                </a>
-            </figcaption>
-        </figure>
+
+        <h2 id="tabella-lispro">Insulina lispro</h2>
+        <p class="legend">
+            <span class="swatch" aria-hidden="true"></span>Costo DDD più alto: specialità a maggior costo/DDD
+            (richiedono la dicitura del prescrittore).
+        </p>
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption>Specialità ATC <strong>A10AB04</strong></caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Molecola</th>
+                        <th scope="col">Specialità</th>
+                        <th scope="col">AIC</th>
+                        <th scope="col">Prezzo</th>
+                        <th scope="col">Costo fiala</th>
+                        <th scope="col">Prezzo unitario</th>
+                        <th scope="col">DDD</th>
+                        <th scope="col">Costo DDD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="molecola" rowspan="6">Insulina lispro</td>
+                        <td>INSULIN LISPRO SANOFI*SOLOS 5P</td>
+                        <td class="aic">045481052</td>
+                        <td class="num">37,30</td>
+                        <td class="num">7,46</td>
+                        <td class="num">0,025</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">0,995</td>
+                    </tr>
+                    <tr class="maggior-costo">
+                        <td>HUMALOG*KWIKPEN 100U/ML BORDEA</td>
+                        <td class="aic">033637190</td>
+                        <td class="num">47,76</td>
+                        <td class="num">9,552</td>
+                        <td class="num">0,032</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">1,273</td>
+                    </tr>
+                    <tr>
+                        <td>INSULIN LISPRO SANOFI*SC 5CART</td>
+                        <td class="aic">045481013</td>
+                        <td class="num">37,30</td>
+                        <td class="num">7,46</td>
+                        <td class="num">0,025</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">0,995</td>
+                    </tr>
+                    <tr class="maggior-costo">
+                        <td>HUMALOG*SC 5CART 3ML 100U/ML</td>
+                        <td class="aic">033637051</td>
+                        <td class="num">47,76</td>
+                        <td class="num">9,552</td>
+                        <td class="num">0,032</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">1,273</td>
+                    </tr>
+                    <tr>
+                        <td>INSULIN LISPRO SANOFI*1 flac sc 1000 UI 10 ml</td>
+                        <td class="aic">045481076</td>
+                        <td class="num">24,84</td>
+                        <td class="num">/</td>
+                        <td class="num">&mdash;</td>
+                        <td class="num">&mdash;</td>
+                        <td class="num costo-ddd">0,621</td>
+                    </tr>
+                    <tr class="maggior-costo">
+                        <td>HUMALOG*1 flaconcino SC 1.000 UI 10 ml</td>
+                        <td class="aic">033637024</td>
+                        <td class="num">31,80</td>
+                        <td class="num">/</td>
+                        <td class="num">&mdash;</td>
+                        <td class="num">&mdash;</td>
+                        <td class="num costo-ddd">0,795</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="tabella-aspart">Insulina aspart</h2>
+        <div class="table-wrap">
+            <table class="data-table">
+                <caption>Specialità ATC <strong>A10AB05</strong></caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Molecola</th>
+                        <th scope="col">Specialità</th>
+                        <th scope="col">AIC</th>
+                        <th scope="col">Prezzo</th>
+                        <th scope="col">Costo fiala</th>
+                        <th scope="col">Prezzo unitario</th>
+                        <th scope="col">DDD</th>
+                        <th scope="col">Costo DDD</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="molecola" rowspan="4">Insulina aspart</td>
+                        <td>INSULINA ASPART SAN*SC 5CAR</td>
+                        <td class="aic">048857041</td>
+                        <td class="num">37,31</td>
+                        <td class="num">7,46</td>
+                        <td class="num">0,025</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">0,995</td>
+                    </tr>
+                    <tr class="maggior-costo">
+                        <td>NOVORAPID PENFILL*SC 5CART 3ML</td>
+                        <td class="aic">034498030</td>
+                        <td class="num">49,74</td>
+                        <td class="num">9,942</td>
+                        <td class="num">0,033</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">1,325</td>
+                    </tr>
+                    <tr>
+                        <td>INSULINA ASPART SAN*SC 5PEN</td>
+                        <td class="aic">048857027</td>
+                        <td class="num">37,31</td>
+                        <td class="num">7,46</td>
+                        <td class="num">0,025</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">0,995</td>
+                    </tr>
+                    <tr class="maggior-costo">
+                        <td>NOVORAPID*FLEXSPEN 3ML 100U/ML</td>
+                        <td class="aic">034498093</td>
+                        <td class="num">49,74</td>
+                        <td class="num">9,942</td>
+                        <td class="num">0,033</td>
+                        <td class="num">40</td>
+                        <td class="num costo-ddd">1,325</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 id="verifiche">Cosa deve verificare il farmacista</h2>
+        <ul>
+            <li>
+                <strong>Prescrizione a pazienti naive</strong> (prima prescrizione): il prescrittore apporrà
+                sulla ricetta DEM, nel campo &laquo;motivazNote&raquo;, la dicitura
+                <em>&laquo;prescrizione di terapia a maggior costo&raquo;</em>; la stessa dicitura deve essere
+                riscontrata nel corpo della ricetta anche quando la ricetta è rossa.
+            </li>
+            <li>
+                <strong>Prescrizione a pazienti già in trattamento</strong> (prosecuzione): il prescrittore
+                apporrà nel campo &laquo;motivazNote&raquo; la dicitura <em>&laquo;continuità terapeutica&raquo;</em>,
+                per indicare che il paziente era già in terapia con tali farmaci.
+            </li>
+        </ul>
+        <p>
+            Dette disposizioni <strong>non si applicano</strong> ai farmaci indicati nella tabella a
+            minor costo/DDD.
+        </p>
+        <div class="callout">
+            <strong>Nessuna sostituzione automatica.</strong> All’atto della dispensazione non è consentita
+            la sostituzione automatica da originator a biosimilare, né viceversa: occorre rimandare l’utente
+            dal medico per ottenere la prescrizione di un farmaco diverso.
+        </div>
     </section>
 </main>
 
-<footer class="site-foot">
-    <p><strong>Documento di base:</strong> Documento di Controllo dell’appropriatezza prescrittiva
-        (DPC) di <strong>Federfarma Messina</strong> (edizione 2023, D.A. n. 278/2024 &ndash; G.U.R.S.
-        n. 15 del 29/03/2024). <strong>Database e regole operative</strong> successivamente aggiornati e
-        integrati con le disposizioni piu’ recenti (determine AIFA 2025-2026, protocolli regionali,
-        circolari di categoria, versioni aggiornate del DPC): ogni variazione e’ marcata e ogni marcatura
-        e’ un link diretto al provvedimento.</p>
-    <p><a href="disclaimer.html">Disclaimer legale e avvertenze</a> strumento informativo,
-        uso gratuito verificare sempre con la propria professionalita’ e sui canali ufficiali
-        <a href="index.html">Ingresso</a></p>
+<footer class="container">
+    <div class="site-foot">
+        <p><strong>Documento di base:</strong> Documento di Controllo dell'appropriatezza prescrittiva
+            (DPC) di <strong>Federfarma Messina</strong> (edizione 2023, D.A. n. 278/2024 &ndash; G.U.R.S.
+            n. 15 del 29/03/2024). <strong>Database e regole operative</strong> successivamente aggiornati e
+            integrati con le disposizioni piu' recenti (determine AIFA 2025-2026, protocolli regionali,
+            circolari di categoria, versioni aggiornate del DPC): ogni variazione e' marcata e ogni marcatura
+            e' un link diretto al provvedimento.</p>
+        <p><a href="disclaimer.html">Disclaimer legale e avvertenze</a> strumento informativo,
+            uso gratuito verificare sempre con la propria professionalita' e sui canali ufficiali
+            <a href="index.html">Ingresso</a></p>
+    </div>
 </footer>
 
 <script src="theme.js" defer></script>

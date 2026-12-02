@@ -8,48 +8,48 @@ Ampliare il portale DPC con due nuove schede che rendono consultabili, senza alt
 
 - `docs/dpc-controllo-appropriatezza.pdf` contiene 71 pagine.
 - La pagina 64 contiene la sezione **“INSULINE RAPIDE a far data dal 20/06/2022”** e la tabella dei farmaci a maggior/minor costo.
-- La pagina 68 contiene **“La Ricetta Medica”** (ripetibile, non ripetibile e limitativa).
+- La pagina 68 contiene **“La Ricetta Medica”** (ripetibile, non ripetibile, isotretinoina/acitretina, limitativa).
 - La pagina 70 contiene **“La Ricetta Veterinaria”**.
 - Il portale usa due vasi di navigazione: elenco in `index_list.html` e sfere in `home.html`.
+- Il testo delle pagine 68 e 70 è estraibile con `pdftotext -layout`.
+- La tabella delle insuline rapide a pagina 64 è un'**immagine raster** incorporata: non è estraibile come testo e va trascritta dall'originale (verificata a 300 dpi).
 
 ## Obiettivi
 
-1. Creare `insuline_non_dpc.html` con la pagina 64 del DPC incorporata.
-2. Creare `ricetta_medica.html` con le pagine 68 e 70 del DPC incorporate.
+1. Creare `insuline_non_dpc.html` con la tabella delle insuline rapide e le regole di dispensazione della pagina 64, in HTML.
+2. Creare `ricetta_medica.html` con il testo delle pagine 68 e 70 riorganizzato in sezioni leggibili, in HTML.
 3. Rendere entrambe le schede raggiungibili dal menu elenco e dalla vista a sfere.
-4. Conservare tema, guardia del consenso, piè di pagina e link al documento ufficiale.
+4. Conservare tema, guardia del consenso e piè di pagina.
 5. Verificare comportamento desktop/mobile e pubblicazione online.
 
 ## Non obiettivi
 
-- Non trascrivere o reinterpretare il contenuto normativo.
+- Non incorporare o linkare il PDF: il contenuto deve stare nella pagina.
 - Non modificare il PDF originale.
 - Non aggiungere dati al JSON o ai flussi di sincronizzazione.
 - Non rivedere il design generale del portale.
 
 ## Vincoli
 
-- Accessibilità: ogni PDF incorporato deve avere un `title` descrittivo; deve essere presente un link testuale alla pagina ufficiale.
-- Responsive: il contenuto PDF deve adattarsi alla larghezza disponibile e restare utilizzabile su telefono.
+- Fedeltà: il contenuto normativo va riportato senza reinterpretazioni; la citazione della fonte resta testuale (pagina del DPC).
+- Accessibilità: ogni tabella ha `caption`, intestazioni `th` con `scope` ed è contenuta in un contenitore scrollabile.
+- Responsive: nessun overflow orizzontale della pagina; le tabelle larghe scorrono nel proprio contenitore.
 - Coerenza: riusare `theme.css`, `theme.js`, `consent.js` e la struttura delle pagine esistenti.
-- Fonte: il frammento `#page=N` apre la pagina fisica corretta nel visualizzatore PDF del browser.
 
 ## Approccio di implementazione
 
 ### `insuline_non_dpc.html`
 
 - Un `main` semantico con un solo `h1`: “Insuline non DPC”.
-- Breve testo introduttivo che identifica la fonte.
-- Un `iframe` same-origin verso `docs/dpc-controllo-appropriatezza.pdf#page=64`, con titolo accessibile e caricamento lazy.
-- Link visibile “Apri la pagina 64 del DPC” verso la stessa fonte.
+- Riga di fonte testuale (DPC, pagina 64).
+- Due tabelle (`table.data-table`) per ATC A10AB04 e A10AB05, con colonne Molecola, Specialità, AIC, Prezzo, Costo fiala, Prezzo unitario, DDD, Costo DDD; le righe a maggior costo/DDD sono evidenziate e legenda esplicita.
+- Sezione “Cosa deve verificare il farmacista”: pazienti naive (`prescrizione di terapia a maggior costo`), pazienti già in trattamento (`continuità terapeutica`), esclusione dei farmaci a minor costo/DDD e divieto di sostituzione automatica originator/biosimilare.
 
 ### `ricetta_medica.html`
 
 - Un `main` semantico con un solo `h1`: “Ricetta medica”.
-- Due sezioni distinte:
-  - “La Ricetta Medica” → pagina 68;
-  - “La Ricetta Veterinaria” → pagina 70.
-- Un `iframe` per ciascuna pagina, ciascuno con titolo accessibile e link diretto alla pagina PDF.
+- Sezione “La Ricetta Medica” (pagina 68): compilazione, spedibilità (DPR 371/98), ripetibile, non ripetibile con tabella NORLEVO, isotretinoina e acitretina, limitativa con elenco dei farmaci e avviso CAVERJECT.
+- Sezione “La Ricetta Veterinaria” (pagina 70): REV, credenziali, stampa, spedizione, sostituzione, conservazione, emergenze.
 
 ### Navigazione e documentazione
 
@@ -59,15 +59,17 @@ Ampliare il portale DPC con due nuove schede che rendono consultabili, senza alt
 
 ## Verifica
 
-- Test browser automatico: le due voci aprono le risposte schede; ogni scheda espone gli iframe con il fragmento corretto.
-- Suite `pytest` e validatore dei link.
-- Rendering locale Chromium a desktop e telefono, senza errori console.
-- Controllo online dell’URL pubblicato e del PDF alla pagina richiesta.
+- Test browser automatico: nessun iframe PDF, presenza dei dati chiave delle pagine 64, 68 e 70, navigazione da menu e sfere.
+- Validatore dei link e controlli del repository.
+- Rendering locale Chromium a desktop e telefono, senza errori console e senza overflow.
+- Controllo online dell’URL pubblicato.
 
 ## Decisioni
 
-- **Decisione:** usare `iframe` anziché ritagliare la pagina come immagine.
-- **Motivo:** mantiene la fonte ufficiale navigabile e fedele senza duplicare o trascrivere dati normativi.
+- **Decisione:** riportare tabelle e testo direttamente in HTML, senza `iframe` né link al PDF.
+- **Motivo:** l’utente ha chiesto esplicitamente di estrarre il contenuto e riportarlo nelle pagine, non di aprire il documento.
+- **Decisione:** trascrivere a mano la tabella delle insuline rapide.
+- **Motivo:** a pagina 64 è un’immagine raster, non testo; i valori sono stati verificati sul rendering a 300 dpi.
 - **Decisione:** inserire pagine 68 e 70 nella stessa scheda “Ricetta medica”.
-- **Motivo:** l’utente ha richiesto che la pagina 70 fosse aggiunta “allo stesso modo”; la pagina 70 è il proseguimento tematico della ricetta veterinaria.
-- **Approvazione:** l’utente ha confermato l’implementazione e il push sul repository DPC il 2 dicembre 2026.
+- **Motivo:** la pagina 70 è il proseguimento tematico della ricetta veterinaria, richiesta dall’utente.
+- **Approvazione:** l’utente ha confermato l’implementazione e il push sul repository DPC il 2 dicembre 2026, e ha poi chiesto la sostituzione dell’incorporamento PDF con il contenuto estratto.

@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Test browser per le schede PDF del portale DPC."""
+"""Test browser per le schede DPC "Insuline non DPC" e "Ricetta medica".
+
+Le schede devono riportare il contenuto del DPC in HTML (tabelle e testo),
+non incorporare il PDF: il test fallisce se compare un iframe verso il PDF.
+"""
 from __future__ import annotations
 
 import socket
@@ -11,7 +15,6 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-PDF = "docs/dpc-controllo-appropriatezza.pdf"
 
 
 def free_port() -> int:
@@ -57,6 +60,7 @@ def main() -> int:
                 "try { localStorage.setItem('dpc-consenso', '1'); } catch (e) {}"
             )
 
+            # ---------- Insuline non DPC ----------
             response = page.goto(f"{base_url}/insuline_non_dpc.html", wait_until="domcontentloaded")
             check(
                 "pagina Insuline non DPC raggiungibile",
@@ -67,18 +71,33 @@ def main() -> int:
                 "titolo Insuline non DPC",
                 (page.locator("h1").text_content() or "").strip() == "Insuline non DPC",
             )
-            insuline_frame = page.locator('iframe.pdf-frame[src$="#page=64"]')
-            check("PDF pagina 64 incorporato", insuline_frame.count() == 1)
-            check(
-                "titolo accessibile PDF pagina 64",
-                bool((insuline_frame.get_attribute("title") or "").strip())
-                if insuline_frame.count() == 1 else False,
-            )
-            check(
-                "link diretto alla pagina 64",
-                page.locator(f'a.pdf-source[href="{PDF}#page=64"]').count() == 1,
-            )
+            pdf_frames = page.locator('iframe[src*=".pdf"]')
+            check("nessun PDF incorporato", pdf_frames.count() == 0, f"{pdf_frames.count()} iframe PDF")
+            tables = page.locator("table.data-table")
+            check("tabella del DPC riportata in HTML", tables.count() == 2, f"{tables.count()} tabelle")
 
+            body_text = page.locator("body").inner_text().lower()
+            for needle in (
+                "045481052",       # INSULIN LISPRO SANOFI*SOLOS 5P
+                "033637190",       # HUMALOG*KWIKPEN 100U/ML BORDEA
+                "048857041",       # INSULINA ASPART SAN*SC 5CAR
+                "034498093",       # NOVORAPID*FLEXSPEN 3ML 100U/ML
+                "1,273",
+                "1,325",
+                "0,995",
+                "INSULINA LISPRO",
+                "INSULINA ASPART",
+                "A10AB04",
+                "A10AB05",
+                "a maggior costo",
+                "prescrizione di terapia a maggior costo",
+                "continuità terapeutica",
+                "minor costo",
+                "biosimilare",
+            ):
+                check(f"contenuto p. 64: «{needle}»", needle.lower() in body_text)
+
+            # ---------- Ricetta medica ----------
             response = page.goto(f"{base_url}/ricetta_medica.html", wait_until="domcontentloaded")
             check(
                 "pagina Ricetta medica raggiungibile",
@@ -89,24 +108,34 @@ def main() -> int:
                 "titolo Ricetta medica",
                 (page.locator("h1").text_content() or "").strip() == "Ricetta medica",
             )
-            ricetta_frames = page.locator("iframe.pdf-frame")
-            check("due PDF incorporati", ricetta_frames.count() == 2)
-            if ricetta_frames.count() == 2:
-                srcs = [ricetta_frames.nth(i).get_attribute("src") or "" for i in range(2)]
-                titles = [ricetta_frames.nth(i).get_attribute("title") or "" for i in range(2)]
-                check("PDF pagina 68 incorporato", any(src.endswith("#page=68") for src in srcs), str(srcs))
-                check("PDF pagina 70 incorporato", any(src.endswith("#page=70") for src in srcs), str(srcs))
-                check("titoli accessibili dei PDF", all(title.strip() for title in titles), str(titles))
-            else:
-                check("PDF pagina 68 incorporato", False)
-                check("PDF pagina 70 incorporato", False)
-                check("titoli accessibili dei PDF", False)
             check(
-                "link diretti alle pagine 68 e 70",
-                page.locator(f'a.pdf-source[href="{PDF}#page=68"]').count() == 1
-                and page.locator(f'a.pdf-source[href="{PDF}#page=70"]').count() == 1,
+                "nessun PDF incorporato (ricetta)",
+                page.locator('iframe[src*=".pdf"]').count() == 0,
             )
 
+            body_text = page.locator("body").inner_text().lower()
+            for needle in (
+                "DPR 371/98",
+                "La ricetta medica ripetibile",
+                "La Ricetta medica non ripetibile",
+                "NORLEVO",
+                "ISOTRETINOINA",
+                "ACITRETINA",
+                "La ricetta medica limitativa",
+                "Kayexalate",
+                "Teglutik",
+                "CAVERJECT",
+                "LA RICETTA VETERINARIA",
+                "Ricetta Elettronica Veterinaria",
+                "27 settembre 2022",
+                "vetinfo.it",
+                "Sostituzione del farmaco",
+                "Obbligo di conservazione",
+                "Modalità in caso di emergenze",
+            ):
+                check(f"contenuto pp. 68-70: «{needle}»", needle.lower() in body_text)
+
+            # ---------- Navigazione ----------
             page.goto(f"{base_url}/index_list.html", wait_until="domcontentloaded")
             insuline_item = page.locator('.side .item[data-href="insuline_non_dpc.html"]')
             ricetta_item = page.locator('.side .item[data-href="ricetta_medica.html"]')

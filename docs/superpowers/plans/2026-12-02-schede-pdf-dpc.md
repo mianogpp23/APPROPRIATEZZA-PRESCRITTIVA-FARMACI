@@ -2,9 +2,9 @@
 
 > **Per l’agente AI:** eseguire i task in ordine con TDD e usare `executing-plans`; la verifica finale deve includere test, browser e sito online.
 
-**Obiettivo:** aggiungere al portale DPC le schede “Insuline non DPC” (pagina 64) e “Ricetta medica” (pagine 68 e 70), rendendole raggiungibili da lista e sfere.
+**Obiettivo:** aggiungere al portale DPC le schede “Insuline non DPC” (tabella e regole di pagina 64) e “Ricetta medica” (pagine 68 e 70), riportandone tabelle e testo in HTML e rendendole raggiungibili da lista e sfere.
 
-**Architettura:** due pagine statiche indipendenti incorporano il PDF DPC tramite `iframe` same-origin con frammenti `#page=N`. Le due vasi di navigazione restano le uniche modifiche di integrazione; il JSON non è coinvolto.
+**Architettura:** due pagine statiche indipendenti contengono il contenuto estratto dal DPC; nessun PDF è incorporato o linkato. Le due vasi di navigazione restano le uniche modifiche di integrazione; il JSON non è coinvolto.
 
 **Tecnologia:** HTML5 statico, CSS esistente, JavaScript browser esistente, Python/Playwright per il test di regressione, GitHub Pages.
 
@@ -13,18 +13,19 @@
 ## Vincoli globali
 
 - Non modificare `docs/dpc-controllo-appropriatezza.pdf` né i dati normativi.
+- Non incorporare il PDF e non linkarlo: il contenuto va riportato in pagina.
 - Mantenere `consent.js`, `theme.css`, `theme.js` e il piè di pagina delle pagine esistenti.
-- Ogni `iframe` deve avere un titolo accessibile e un link testuale alla pagina PDF.
+- Ogni tabella deve avere `caption` e intestazioni con `scope`, dentro un contenitore scrollabile.
 - Nessuna dipendenza nuova.
 - Il push è autorizzato esplicitamente per `mianogpp23/APPROPRIATEZZA-PRESCRITTIVA-FARMACI`.
 
 ## Review focus
 
-- La pagina 64 deve effettivamente aprire la pagina fisica 64, non la prima pagina.
-- La scheda Ricetta medica deve contenere entrambe le pagine 68 e 70, non una sola.
+- La tabella delle insuline deve riportare i valori corretti (1,273 e 1,325), non arrotondati o inventati.
+- La scheda Ricetta medica deve contenere sia la parte medica (p. 68) sia quella veterinaria (p. 70).
 - Le nuove voci devono funzionare sia dal menu a elenco sia dalla vista a sfere.
 - Il consenso del portale non deve reindirizzare le nuove pagine.
-- L’iframe deve avere un nome accessibile e il layout non deve superare la larghezza su telefono.
+- Nessun overflow orizzontale della pagina su telefono.
 
 ---
 
@@ -43,20 +44,20 @@
 Il test deve avviare `serve.sh` su una porta libera, impostare `dpc-consenso=1`, quindi verificare nel browser:
 1. la voce “Insuline non DPC” apre `insuline_non_dpc.html`;
 2. la voce “Ricetta medica” apre `ricetta_medica.html`;
-3. la prima scheda contiene un PDF iframe `#page=64` con titolo non vuoto;
-4. la seconda scheda contiene PDF iframe `#page=68` e `#page=70`, entrambe con titolo non vuoto;
+3. la prima scheda non contiene alcun `iframe` verso il PDF e contiene due tabelle con i dati di pagina 64 (AIC, costi DDD 1,273 e 1,325, ATC A10AB04/A10AB05, diciture «a maggior costo» e «continuità terapeutica»);
+4. la seconda scheda non contiene `iframe` PDF e riporta i contenuti di pagina 68 (DPR 371/98, ripetibile, non ripetibile, NORLEVO, isotretinoina/acitretina, limitativa, CAVERJECT) e di pagina 70 (REV, 27 settembre 2022, vetinfo.it, sostituzione, conservazione, emergenze);
 5. la vista a sfere contiene link con href e label corretti.
 
 - [ ] **Passo 2: eseguire il test e verificare il fallimento**
 
 Comando: `python3 scripts/validazione/test_schede_pdf.py`
 
-Atteso: FAIL perché le nuove pagine e le nuove voci non esistono.
+Atteso: FAIL perché le nuove pagine contengono ancora il PDF incorporato e mancano i dati estratti.
 
 - [ ] **Passo 3: implementare le due pagine e le voci**
 
-- `insuline_non_dpc.html`: `h1`, fonte, iframe `#page=64`, link diretto.
-- `ricetta_medica.html`: `h1`, due sezioni, iframe `#page=68` e `#page=70`, link diretti.
+- `insuline_non_dpc.html`: `h1`, fonte testuale, due tabelle (A10AB04 e A10AB05) trascritte dal rendering a 300 dpi, legenda maggior costo, regole di verifica.
+- `ricetta_medica.html`: `h1`, sezione pagina 68 con sottosezioni e tabella NORLEVO, sezione pagina 70 con le sottosezioni della REV.
 - `index_list.html`: due `<a class="item" data-href="…">`.
 - `home.html`: due oggetti `{label, href}`.
 - `README.md`: due righe nella tabella delle pagine.
@@ -98,8 +99,8 @@ Atteso: nessun problema introdotto dalla modifica.
 
 Avviare il server locale e controllare 1440×900 e 390×844:
 - nuovo menu e nuove sfere visibili;
-- iframe e link alla fonte visibili;
-- nessun overflow orizzontale;
+- tabelle e testo leggibili, senza PDF incorporato;
+- nessun overflow orizzontale della pagina;
 - console priva di errori.
 
 - [ ] **Passo 3: push autorizzato e attesa deploy**
@@ -111,7 +112,7 @@ Verificare prima del push che `origin` sia `mianogpp23/APPROPRIATEZZA-PRESCRITTI
 Controllare:
 - nuova scheda su `index_list.html`;
 - disponibilità di `insuline_non_dpc.html` e `ricetta_medica.html`;
-- caricamento del PDF con il fragmento richiesto;
+- presenza delle tabelle e dei dati attesi nelle pagine pubblicate;
 - link e assenza di errori 404.
 
 - [ ] **Passo 5: commit finale della documentazione di stato**
